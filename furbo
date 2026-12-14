@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# Copyright 2026 Alex (alex.correu@pm.me)
+# SPDX-License-Identifier: GPL-2.0-only
+# Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los términos
+# de la Licencia Pública General GNU como publicada por la Free Software Foundation,
+# ya sea la versión 2 de la Licencia, o (a tu elección) cualquier versión posterior.
+
+# 13.12.2026
+# Script que comprueba si los bloqueos de IPs en España
+# a causa del Fútbol estan activos.
+#
+#   - Se usa la web -> hayahora.futbol
+#   - Dependencia de chromium
+#   - Informa por la salida estandar
+#   - Devuelve 0 si no hay fútbol
+
+
+url="https://hayahora.futbol/"
+
+echo "\
+                     ___
+ o__        o__     |   |\\
+/|          /\      |   |X\\
+/ > o        <\     |   |XX\\  comprobando..."
+
+    # Descargar la web y devuelve el html con los scripts js ejecutados
+webIndex=$(chromium --headless --disable-gpu --dump-dom --virtual-time-budget=50 "$url")
+# --dump-dom -> Vuelca el DOM final tras ejecutar el JS
+# --virtual-time-budget -> espera hasta 5 segundos a que el JS termine
+
+    # Pruebas
+#webIndex=$(wget "$url")
+#webIndex=$(curl -fsSL "$url")
+
+    # Eliminamos dibujo anterior
+nLineasBorrar=4
+echo -e -n "\033[${nLineasBorrar}A"
+for ((i=0;i<$nLineasBorrar;i++)); do echo "                                            "; done
+echo -e -n "\033[${nLineasBorrar}A"
+
+    # Comprobamos si hay fútbol
+if grep -qF "<span class=\"nav-status-word\">SÍ</span>" <<< "$webIndex"; then
+    echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⠀⠀
+⠀⠀⠀⠀⠀⣠⠴⠒⠒⠦⢤⡒⠒⠉⡸⠀⠀⠀
+⢰⣈⠙⢋⠟⠀⠀⠀⠀⠀⠀⠱⡄⠀⠹⡀⠀⠀
+⠀⡇⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⣧⠀⠀⢧⠀⠀
+⠀⣧⠀⢸⡀⠿⠀⠀⠀⠀⣀⣀⣏⠀⠀⢸⠀⠀
+⠀⢹⡀⠀⢳⡀⠀⠀⢀⡎⠀⠀⠈⠑⢄⣈⣱⡄
+⠀⢀⡇⢀⡇⠈⢳⠒⣺⣇⠀⢠⠀⠀⠈⢧⠀⠀
+⠀⠈⠒⠁⢧⣀⠼⡎⠁⠈⠉⠚⢤⡀⠀⠀⢣⠀
+⠀⠀⠀⠀⠀⢸⠀⢣⠀⠀⠰⡀⠀⠈⠒⠀⠘⡆      Hay furbo máquina
+⠀⠀⠀⠀⠀⠀⢣⠈⢧⠀⠀⠹⡄⠀⠀⢀⡴⠁
+⠀⠀⠀⠀⠀⠀⠈⢧⠈⢣⠀⠀⢸⠙⠛⠉⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⡴⢡⣏⡤⠖⠋⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠉⠁⠀⠀        "
+    exit 1
+else
+    echo -e "           _______
+          | _     |
+    o     |_o=--  |
+   ()    o              No hay furbo :)
+   |\,
+"
+    exit 0
+fi
