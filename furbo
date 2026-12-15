@@ -25,7 +25,9 @@ echo "\
 / > o        <\     |   |XX\\  comprobando..."
 
     # Descargar la web y devuelve el html con los scripts js ejecutados
-webIndex=$(chromium --headless --disable-gpu --dump-dom --virtual-time-budget=50 "$url")
+[ ! $( command -v apt ) ] || webIndex=$(chromium --headless --disable-gpu --dump-dom --virtual-time-budget=50 "$url")
+[ ! $( command -v dnf ) ] || webIndex=$(chromium-browser --headless --dump-dom --virtual-time-budget=50 "$url" 2>/dev/null)
+
 # --dump-dom -> Vuelca el DOM final tras ejecutar el JS
 # --virtual-time-budget -> espera hasta 5 segundos a que el JS termine
 
@@ -40,6 +42,7 @@ for ((i=0;i<$nLineasBorrar;i++)); do echo "                                     
 echo -e -n "\033[${nLineasBorrar}A"
 
     # Comprobamos si hay fútbol
+# Caso sin futbol ->    <span class=\"nav-status-word\">NO</span>
 if grep -qF "<span class=\"nav-status-word\">SÍ</span>" <<< "$webIndex"; then
     echo -e "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⠀⠀
 ⠀⠀⠀⠀⠀⣠⠴⠒⠒⠦⢤⡒⠒⠉⡸⠀⠀⠀

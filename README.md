@@ -25,11 +25,12 @@ No requiere instalación
 
 ### Dependencias
 Sí, tiene dependencias de:
-- chromium (Debian/Ubuntu)
+- chromium (Debian/Ubuntu/Fedora)
 
 ### Sistemas operativos compatibles
 Probado en:
 - Debian
+- Fedora
 
 ---
 ## Uso
