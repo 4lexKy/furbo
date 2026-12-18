@@ -36,7 +36,8 @@ Probado en:
 ## Uso
 Previo a su uso se debe tener instalado chromium:
 ```bash
-    sudo apt install chromium
+    sudo apt install chromium   # En Debian
+    sudo dnf install chromium   # En Fedora
 ```
 Una vez satisfechas las dependencias solo se debe ejecutar:
 ```bash
